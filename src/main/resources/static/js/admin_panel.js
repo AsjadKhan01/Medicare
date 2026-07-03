@@ -2,6 +2,7 @@
 // MediCare — Admin Panel — interactions
 // =========================================================
 
+
 document.addEventListener('DOMContentLoaded', () => {
   setTodayDate();
   initSidebarNav();

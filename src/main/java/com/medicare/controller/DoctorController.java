@@ -16,9 +16,11 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.medicare.entities.Appointment;
 import com.medicare.entities.Doctor;
+import com.medicare.entities.Patient;
 import com.medicare.entities.Slot;
 import com.medicare.repository.AppointmentRepo;
 import com.medicare.repository.DoctorRepo;
+import com.medicare.repository.PatientRepo;
 import com.medicare.repository.SlotRepo;
 
 @Controller
@@ -29,12 +31,14 @@ public class DoctorController {
 	private SlotRepo slotRepo;
 	@Autowired
 	private AppointmentRepo appointmentRepo;
+	@Autowired
+	private PatientRepo patientRepo;
 
 	@GetMapping("/doctor")
 	public String doctor(Model m, Principal principal) throws NullPointerException {
 		String name = principal.getName() ;
 		int doctorId = this.doctorRepo.findByEmail(name).getId();
-		List<Slot> slots = this.slotRepo.findByDoctorIdAndDateGreaterThanEqualOrderByDateAscTimeAsc( doctorId, LocalDate.now());
+		List<Slot> slots = this.slotRepo.findByDoctorIdAndDateGreaterThanEqualAndStatusOrderByDateAscTimeAsc(doctorId, LocalDate.now(), "AVAILABLE");
 		m.addAttribute("title", "MediCare Doctor");
 		m.addAttribute("slots", slots);
 		
@@ -95,8 +99,16 @@ public class DoctorController {
 	public String confirmQueue(@RequestParam("action") String action, @RequestParam("appointmentId") int appointmentId) {
 		
 		Appointment appointment = this.appointmentRepo.findById(appointmentId);
-		System.err.println(appointment+ " >>><<< "+ action);
+		Patient patient = this.appointmentRepo.findById(appointmentId).getPatient();
+	    Doctor doctor = this.appointmentRepo.findById(appointmentId).getDoctor();	    
+		
+		patient.setLastVisit(LocalDate.now());
+		patient.setTotalVisit(patient.getTotalVisit()+1);
+		patient.setDoctor(doctor);
+		this.patientRepo.save(patient);
+		
 		appointment.setStatus("SEEN");
+		
 		appointmentRepo.save(appointment);
 		return "redirect:/doctor";
 	}

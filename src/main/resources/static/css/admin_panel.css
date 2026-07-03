@@ -36,6 +36,7 @@ body {
   color: var(--ink);
   margin: 0;
 }
+.panel-body { position: relative; height: 280px; }
 
 h1, h2, h3, .brand-name { font-family: 'Space Grotesk', 'Inter', sans-serif; }
 a { text-decoration: none; }

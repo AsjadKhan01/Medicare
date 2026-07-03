@@ -138,6 +138,8 @@ public class PatientController {
 		patient.setName(name);
 		patient.setEmail(email);
 		patient.setPassword(this.passwordEncoder.encode(password));
+		patient.setStatus("ACTIVE");
+		patient.setTotalVisit(0);
 		patient.setRole("PATIENT");
 
 		this.patientRepo.save(patient);
