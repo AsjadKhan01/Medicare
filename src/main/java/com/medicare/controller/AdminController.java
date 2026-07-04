@@ -62,9 +62,12 @@ public class AdminController {
 		// Group doctors by department and count
 		Map<String, Long> deptCounts = doctors.stream()
 				.collect(Collectors.groupingBy(Doctor::getDepartment, Collectors.counting()));
-		m.addAttribute("deptCounts", deptCounts);
 		
-		//
+		Map<List<Patient>, Long> deptCountsP = doctors.stream()
+				.collect(Collectors.groupingBy(Doctor::getPatients, Collectors.counting()));
+		
+		m.addAttribute("deptCounts", deptCounts);
+		m.addAttribute("allDeptCounts", deptCounts.size());
 
 		return "admin/admin_panel";
 	}
@@ -89,7 +92,7 @@ public class AdminController {
 
 		System.err.println(doctor);
 
-		return "admin/admin_panel";
+		return "redirect:admin/admin_panel";
 	}
 	
 	@GetMapping("/admin/api/weekly-stats")

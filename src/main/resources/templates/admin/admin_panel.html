@@ -24,16 +24,20 @@
 						<i class="bi bi-grid-1x2"></i> Overview
 					</button>
 					<button class="nav-link" data-view="doctors" type="button">
-						<i class="bi bi-person-badge"></i> Doctors <span class="nav-badge">24</span>
+						<i class="bi bi-person-badge"></i> Doctors <span class="nav-badge"
+							th:text="${activeCount}">>24</span>
 					</button>
 					<button class="nav-link" data-view="patients" type="button">
-						<i class="bi bi-people"></i> Patients
+						<i class="bi bi-people"></i> Patients <span class="nav-badge"
+							th:text="${countPatient}">>24</span>
 					</button>
 					<button class="nav-link" data-view="appointments" type="button">
-						<i class="bi bi-calendar-check"></i> Appointments
+						<i class="bi bi-calendar-check"></i> Appointments <span
+							class="nav-badge" th:text="${countAppointment}">>24</span>
 					</button>
 					<button class="nav-link" data-view="departments" type="button">
-						<i class="bi bi-diagram-3"></i> Departments
+						<i class="bi bi-diagram-3"></i> Departments <span
+							class="nav-badge" th:text="${allDeptCounts}">>24</span>
 					</button>
 				</nav>
 
@@ -41,7 +45,7 @@
 					<button class="nav-link" type="button">
 						<i class="bi bi-gear"></i> Settings
 					</button>
-					
+
 				</div>
 			</aside>
 
@@ -223,6 +227,7 @@
 							</div>
 							<div class="panel-body p-0">
 								<ul class="activity-list">
+
 									<li class="activity-row"><span
 										class="activity-icon activity-icon--green"><i
 											class="bi bi-person-plus"></i></span>
@@ -230,24 +235,28 @@
 											<strong>Dr. Sana Iqbal</strong> was added to the Dermatology
 											department
 										</div> <span class="activity-time">2 hours ago</span></li>
+
 									<li class="activity-row"><span
 										class="activity-icon activity-icon--teal"><i
 											class="bi bi-calendar-check"></i></span>
 										<div class="activity-text">
 											<strong>148 appointments</strong> were confirmed today
 										</div> <span class="activity-time">5 hours ago</span></li>
+
 									<li class="activity-row"><span
 										class="activity-icon activity-icon--amber"><i
 											class="bi bi-exclamation-circle"></i></span>
 										<div class="activity-text">
 											<strong>Dr. Rohit Verma</strong> requested a schedule change
 										</div> <span class="activity-time">Yesterday</span></li>
+
 									<li class="activity-row"><span
 										class="activity-icon activity-icon--green"><i
 											class="bi bi-person-plus"></i></span>
 										<div class="activity-text">
 											<strong>112 new patients</strong> registered this month
 										</div> <span class="activity-time">2 days ago</span></li>
+
 								</ul>
 							</div>
 						</div>
@@ -459,8 +468,12 @@
 													Jun, 11:30 AM</td>
 												<td th:text="${app.reason}">Annual checkup</td>
 												<td class="text-end"><span
-													class="status-pill status-pill--active"
-													th:text="${app.status}">Confirmed</span></td>
+													class="status-pill availability-pill"
+													th:classappend="${app.status == 'REJECT'} ? 'status-pill--red' : 
+                       (${app.status == 'PENDING'} ? 'status-pill--yellow' : 
+                       (${app.status == 'CONFIRM'} ? 'status-pill--green' : 
+                       (${app.status == 'SEEN'} ? 'status-pill--blue' : 'status-pill--default')))"
+													th:text="${app.status}">Pending</span></td>
 											</tr>
 										</tbody>
 									</table>
@@ -473,6 +486,7 @@
 					<!-- DEPARTMENTS VIEW -->
 					<!-- ===================================================== -->
 					<section class="view-panel" id="view-departments">
+
 						<div class="page-heading-row">
 							<div>
 								<h1 class="page-heading">Departments</h1>
@@ -481,17 +495,18 @@
 						</div>
 
 						<div class="row g-3">
-							<div class="col-12 col-sm-6 col-lg-4">
+							<div class="col-12 col-sm-6 col-lg-4" th:each="entry : ${deptCounts}">
 								<div class="panel dept-card">
 									<div class="dept-card-icon"
 										style="background: var(--teal-tint); color: var(--teal);">
 										<i class="bi bi-heart-pulse"></i>
 									</div>
-									<h3 class="dept-card-title">Cardiology</h3>
-									<p class="dept-card-meta">6 doctors &middot; 312 patients</p>
+									<h3 class="dept-card-title" th:text="${entry.key}">Cardio</h3>
+									<p class="dept-card-meta" th:text="${entry.value}+'   doctor  '+&middot;   +'  '+ ${234}+'  Patient'">6 doctors &middot; 312 patients</p>
 								</div>
 							</div>
-							<div class="col-12 col-sm-6 col-lg-4">
+							
+							<!-- <div class="col-12 col-sm-6 col-lg-4">
 								<div class="panel dept-card">
 									<div class="dept-card-icon"
 										style="background: var(--amber-tint); color: var(--amber);">
@@ -530,7 +545,7 @@
 									<h3 class="dept-card-title">General Medicine</h3>
 									<p class="dept-card-meta">5 doctors &middot; 189 patients</p>
 								</div>
-							</div>
+							</div> -->
 						</div>
 					</section>
 
@@ -622,9 +637,10 @@
 
 		<!-- <script
 			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> -->
-			
-			<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
-<script th:inline="javascript">
+
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+		<script th:inline="javascript">
 fetch('/admin/api/weekly-stats')
   .then(res => res.json())
   .then(data => {

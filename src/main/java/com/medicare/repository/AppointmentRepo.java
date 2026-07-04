@@ -11,15 +11,19 @@ import java.util.List;
 
 public interface AppointmentRepo extends JpaRepository<Appointment, Integer> {
 
-	List<Appointment> findByPatient(Patient patient);
+	List<Appointment> findByPatientOrderBySlot_DateDescSlot_TimeDesc(Patient patient);
 
 	List<Appointment> findByDoctor(Doctor doctor);
 
 	List<Appointment> findByDoctorAndStatus(Doctor doctor, String status);
 
-	long countByStatus(String status);
+	long countByStatusAndDoctor_email(String status, String email);
+
+	long countByStatus(String string);
 
 	Appointment findById(int appointmentId);
 
 	Long countByStatusAndSlot_DateBetween(String string, LocalDate date, LocalDate date2);
+
+
 }

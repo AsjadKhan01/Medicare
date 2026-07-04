@@ -22,7 +22,7 @@
 				<div class="dropdown doctor-switch">
 					<button class="btn dropdown-toggle d-flex align-items-center gap-2"
 						type="button" data-bs-toggle="dropdown" aria-expanded="false">
-						<span class="avatar-sm">DS</span> <span class="doctor-label">Dr.
+						<span class="avatar-sm">DS</span> <span class="doctor-label" th:text="${loginName}">Dr.
 							Sharma</span>
 					</button>
 					<ul class="dropdown-menu dropdown-menu-end">
@@ -295,7 +295,7 @@
 									<td class="queue-time" th:text="${app.slot.time}">11:00 AM</td>
 									<td class="queue-patient"><span
 										class="avatar-sm avatar-sm--muted"
-										th:text="${app.patient.name}">RG</span> <sapn
+									    th:text="${#strings.substring(app.patient.name,0,2)}">RG</span> <sapn
 											th:text="${app.patient.name}"> Rahul Gupta</sapn></td>
 									<td class="queue-reason">Fever, 3 days</td>
 									<td><span class="status-pill status-pill--confirmed"

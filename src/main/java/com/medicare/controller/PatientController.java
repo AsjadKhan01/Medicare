@@ -40,8 +40,6 @@ public class PatientController {
 	private AppointmentRepo appointmentRepo;
 	@Autowired
 	private PasswordEncoder passwordEncoder;
-//	private Patient patient;
-	Principal principal;
 
 	@GetMapping("/")
 	public String base(Principal principal, Model m) {
@@ -55,9 +53,9 @@ public class PatientController {
 	@PostMapping("/bookSlot")
 	public String bookSlot(@RequestParam("doctorId") int doctorId, @RequestParam("slotId") int slotId,
 			@RequestParam("reason") String reason, Model m, Principal principal) {
-		String name = principal.getName();
+		String patientEmail = principal.getName();
 
-		Patient patient = this.patientRepo.findByEmail(name);
+		Patient patient = this.patientRepo.findByEmail(patientEmail);
 		Doctor doctor = this.doctorRepo.findById(doctorId);
 		Slot slot = this.slotRepo.findById(slotId);
 		if (slot == null || !slot.getStatus().equals("AVAILABLE")) {
@@ -105,7 +103,7 @@ public class PatientController {
 		String name = principal.getName();
 		Patient patient = this.patientRepo.findByEmail(name);
 
-		List<Appointment> appointments = this.appointmentRepo.findByPatient(patient);
+		List<Appointment> appointments = this.appointmentRepo.findByPatientOrderBySlot_DateDescSlot_TimeDesc(patient);
 
 		System.err.println("patientId : ");
 		m.addAttribute("appointments", appointments);

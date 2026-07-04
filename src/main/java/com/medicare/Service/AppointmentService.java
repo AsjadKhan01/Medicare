@@ -19,6 +19,7 @@ public class AppointmentService {
 
 	@Autowired
 	AppointmentRepo appointmentRepo;
+	
 	public Map<String, Object> getWeeklyStats() {
 	    List<String> days = new ArrayList<>();
 	    List<Long> confirmed = new ArrayList<>();
@@ -27,7 +28,7 @@ public class AppointmentService {
 	    for (int i = 6; i >= 0; i--) {
 	        LocalDate date = LocalDate.now().minusDays(i);
 	        days.add(date.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH));
-	        confirmed.add(appointmentRepo.countByStatusAndSlot_DateBetween("CONFIRMED", date, date));
+	        confirmed.add(appointmentRepo.countByStatusAndSlot_DateBetween("CONFIRM", date, date));
 	        pending.add(appointmentRepo.countByStatusAndSlot_DateBetween("PENDING", date, date));
 	    }
 
