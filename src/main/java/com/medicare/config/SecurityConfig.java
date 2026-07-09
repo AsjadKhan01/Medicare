@@ -40,9 +40,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/css/**", "/js/**", "/images/**", "/register", "/login", "/patient").permitAll()
+                .requestMatchers("/", "/css/**", "/js/**", "/images/**", "/register", "/login","/signUp", "/patient").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
-                .requestMatchers("/doctor/**").hasAnyRole("DOCTOR")
+                .requestMatchers("/doctor/**").hasRole("DOCTOR")
                 .requestMatchers("/patient/**").hasAnyRole("PATIENT")
                 .anyRequest().authenticated()
             )

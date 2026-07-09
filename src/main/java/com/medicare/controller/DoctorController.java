@@ -34,11 +34,10 @@ public class DoctorController {
 	@Autowired
 	private PatientRepo patientRepo;
 
-	String doctorEmail = "mohit@medicare.com"; 
 	
 	@GetMapping("/doctor")
 	public String doctor(Model m, Principal principal) throws NullPointerException {
-		//String doctorEmail = principal.getName() ;
+		String doctorEmail = principal.getName() ;
 		int doctorId = this.doctorRepo.findByEmail(doctorEmail).getId();
 		List<Slot> slots = this.slotRepo.findByDoctorIdAndDateGreaterThanEqualAndStatusOrderByDateAscTimeAsc(doctorId, LocalDate.now(), "AVAILABLE");
 		m.addAttribute("title", "MediCare Doctor");
@@ -47,7 +46,6 @@ public class DoctorController {
 		
 		//Pending Request ke liye...
 		//doctor ki ligin id get kro  || Login Doctor ki email lakar dega
-		String doctorEmail = principal.getName();
 		Doctor doctor = this.doctorRepo.findByEmail(doctorEmail);
 
 		//ab login doctor ki sari pending appointment chahiye
@@ -71,7 +69,7 @@ public class DoctorController {
 	@PostMapping("/doctor/addSlot")
 	public String addSlot(@RequestParam("date") String date, @RequestParam("time") String time, Principal principal) {
 
-	//	String doctorEmail = principal.getName(); // logged-in doctor ka email
+		String doctorEmail = principal.getName(); // logged-in doctor ka email
 		Doctor doctor = doctorRepo.findByEmail(doctorEmail);
 
 		Slot slot = new Slot();

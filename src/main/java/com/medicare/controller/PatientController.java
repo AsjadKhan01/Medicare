@@ -38,8 +38,6 @@ public class PatientController {
 	private SlotRepo slotRepo;
 	@Autowired
 	private AppointmentRepo appointmentRepo;
-	@Autowired
-	private PasswordEncoder passwordEncoder;
 
 	@GetMapping("/")
 	public String base(Principal principal, Model m) {
@@ -112,36 +110,5 @@ public class PatientController {
 		m.addAttribute("loginUsername", this.patientRepo.findByEmail(principal.getName()).getName());
 
 		return "/patient/appointment";
-	}
-
-	@GetMapping("/signUp")
-	public String signUp(Model m, Principal principal) {
-		m.addAttribute("title", "Please SignUp");
-		m.addAttribute("activePage", "signUp");
-		m.addAttribute("loginUsername", this.patientRepo.findByEmail(principal.getName()).getName());
-
-		return "/patient/signUp";
-	}
-
-	@PostMapping("/register")
-	public String patientRegister(@RequestParam("name") String name, @RequestParam("email") String email,
-			@RequestParam("password") String password, Model m, Principal principal) {
-
-		// Check email already exist to nhi karta
-		if (patientRepo.findByEmail(email) != null) {
-			m.addAttribute("error", "Email already registered. Try logging in.");
-		}
-
-		Patient patient = new Patient();
-		patient.setName(name);
-		patient.setEmail(email);
-		patient.setPassword(this.passwordEncoder.encode(password));
-		patient.setStatus("ACTIVE");
-		patient.setTotalVisit(0);
-		patient.setRole("PATIENT");
-
-		this.patientRepo.save(patient);
-
-		return "/patient/signUp";
 	}
 }
