@@ -39,15 +39,6 @@ public class PatientController {
 	@Autowired
 	private AppointmentRepo appointmentRepo;
 
-	@GetMapping("/")
-	public String base(Principal principal, Model m) {
-
-		m.addAttribute("loginUsername", this.patientRepo.findByEmail(principal.getName()).getName());
-		System.err.println("provoke///////////");
-
-		return "redirect:/patient/findMyDoctor";
-	}
-
 	@PostMapping("/bookSlot")
 	public String bookSlot(@RequestParam("doctorId") int doctorId, @RequestParam("slotId") int slotId,
 			@RequestParam("reason") String reason, Model m, Principal principal) {

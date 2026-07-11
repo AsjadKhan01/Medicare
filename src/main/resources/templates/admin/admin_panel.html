@@ -649,8 +649,10 @@ fetch('/admin/api/weekly-stats')
       data: {
         labels: data.days,
         datasets: [
-          { label: 'Confirmed', data: data.confirmed, backgroundColor: '#0f766e' },
-          { label: 'Pending', data: data.pending, backgroundColor: '#f59e0b' }
+          { label: 'Seen', data: data.seen, backgroundColor: '#0f766e' },
+          { label: 'Pending', data: data.pending, backgroundColor: '#f59e0b' },
+          { label: 'Confirmed', data: data.confirm, backgroundColor: 'green' },
+          { label: 'Reject', data: data.pending, backgroundColor: 'red' }
         ]
       },
       options: {

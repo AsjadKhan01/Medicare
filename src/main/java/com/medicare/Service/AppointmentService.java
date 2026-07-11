@@ -22,20 +22,29 @@ public class AppointmentService {
 	
 	public Map<String, Object> getWeeklyStats() {
 	    List<String> days = new ArrayList<>();
-	    List<Long> confirmed = new ArrayList<>();
+	    List<Long> seen = new ArrayList<>();
 	    List<Long> pending = new ArrayList<>();
+	    List<Long> confirm = new ArrayList<>();
+	    List<Long> reject = new ArrayList<>();
+
 
 	    for (int i = 6; i >= 0; i--) {
 	        LocalDate date = LocalDate.now().minusDays(i);
 	        days.add(date.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH));
-	        confirmed.add(appointmentRepo.countByStatusAndSlot_DateBetween("CONFIRM", date, date));
+	        seen.add(appointmentRepo.countByStatusAndSlot_DateBetween("SEEN", date, date));
 	        pending.add(appointmentRepo.countByStatusAndSlot_DateBetween("PENDING", date, date));
+	        confirm.add(appointmentRepo.countByStatusAndSlot_DateBetween("CONFIRM", date, date));
+	        reject.add(appointmentRepo.countByStatusAndSlot_DateBetween("REJECT", date, date));
+
 	    }
 
 	    Map<String, Object> data = new HashMap<>();
 	    data.put("days", days);
-	    data.put("confirmed", confirmed);
+	    data.put("seen", seen);
 	    data.put("pending", pending);
+	    data.put("confirm", confirm);
+	    data.put("reject", reject);
+
 	    return data;
 	}
 }
